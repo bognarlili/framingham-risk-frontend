@@ -20,7 +20,7 @@ Módosítás után: `docker compose up -d --build --no-deps frontend`.
 
 ## Működés
 
-- **Vendég:** becsülhet, de semmi nem mentődik. A „Példa megtekintése” backend nélkül mutat egy szemléltető eredményt.
+- **Vendég:** becsülhet, de semmi nem mentődik. A „Példaadatok kitöltése” gomb előkészíti az űrlapot; a becslést a backend számítja.
 - **Bejelentkezve:** minden becslés a naplóba kerül, az űrlap a legutóbbi bejegyzés adataival töltődik ki,
   és a Naplóm fülön látszik a kockázat alakulása és az előző bejegyzéshez mért változás.
 - Hibák: `400` → a hibás mezők listája, `401` → lejárt bejelentkezés, hálózati hiba → „A szerver nem érhető el”.

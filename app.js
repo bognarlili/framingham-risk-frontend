@@ -12,13 +12,6 @@ const status = document.querySelector('#status');
 const ASSESSMENT_URL = '/api/assessments';
 const submitButton = form.querySelector('button[type="submit"]');
 
-const demoResult = {
-  model: 'Szemléltető példa',
-  probability: 0.184,
-  summary: 'A példa szerint a koszorúér-betegség becsült esélye 18,4% a következő tíz évben. A becslést leginkább az életkor és a felső vérnyomásérték (138 Hgmm) emelte.',
-  contributions: { age: 0.68, sysBP: 0.36, BMI: -0.10 },
-};
-
 function addField(container, field) {
   const [key, title, , unit, format] = field;
   const row = create('div', undefined, 'field');
@@ -180,12 +173,12 @@ function fillForm(values) {
   syncSmoking();
 }
 
-// One click: fill in the sample patient and show the illustrative result right away.
+// Fill example inputs; only the backend supplies predictions.
 document.querySelector('#sample').addEventListener('click', () => {
   formTouched = true;
   fillForm(Object.fromEntries(fields.map(([key, , example]) => [key, example])));
-  status.textContent = 'Szemléltető példa – nem valódi modellbecslés.';
-  renderResult(demoResult);
+  output.hidden = true;
+  status.textContent = 'Példaadatok kitöltve. Kattints a Kockázat becslése gombra a modell futtatásához.';
 });
 
 // A journal entry opens in the assessment view: its values in the form, its result beside it.
