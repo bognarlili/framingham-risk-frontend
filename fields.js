@@ -5,10 +5,10 @@ export const groups = [
     ['age', 'Életkor', 54, 'év', '1'],
     ['male', 'Nem', '0', '', ['Nő', 'Férfi']],
     // Framingham codes: 1 some high school, 2 high school/GED, 3 some college/vocational, 4 college.
-    ['education', 'Legmagasabb iskolai végzettség', '2', '', [
-      ['1', 'Alapfokú'],
-      ['2', 'Középfokú (érettségi)'],
-      ['3', 'Szakképzés / megkezdett felsőfokú'],
+    ['education', 'Iskolai végzettség / tanulmányok', '2', '', [
+      ['1', 'Befejezett középiskola nélkül'],
+      ['2', 'Befejezett középiskola / GED'],
+      ['3', 'Szakképzés / megkezdett felsőfokú tanulmányok'],
       ['4', 'Felsőfokú diploma'],
     ]],
     ['BMI', 'BMI', 27.4, 'kg/m²', 'any'],
