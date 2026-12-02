@@ -24,3 +24,4 @@ Módosítás után: `docker compose up -d --build --no-deps frontend`.
 - **Bejelentkezve:** minden becslés a naplóba kerül, az űrlap a legutóbbi bejegyzés adataival töltődik ki,
   és a Naplóm fülön látszik a kockázat alakulása és az előző bejegyzéshez mért változás.
 - Hibák: `400` → a hibás mezők listája, `401` → lejárt bejelentkezés, hálózati hiba → „A szerver nem érhető el”.
+- Az egyéni kalkulátor a backend teljes LR-modelljét használja. A „Mi alakította a becslést?” hozzájárulásai log-esély skálán értendők, nem SHAP-értékek.

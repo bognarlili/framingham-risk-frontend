@@ -77,3 +77,5 @@ footer { border-top: 1px solid var(--border); }
 .danger { color: #ff9b9b; }
 .danger:hover { border-color: #ff9b9b; }
 @media (max-width: 760px) { .layout { grid-template-columns: 1fr; } }
+
+a { color: var(--mint); }
