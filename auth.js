@@ -1,12 +1,6 @@
 // Login with Keycloak (authorization code + PKCE). Keycloak is served under /auth on the same
 // origin. If it cannot be reached, the app keeps working for guests.
-import Keycloak from './vendor/keycloak.js';
-
-const keycloak = new Keycloak({
-  url: `${location.origin}/auth`,
-  realm: 'framingham',
-  clientId: 'framingham-frontend',
-});
+let keycloak;
 
 const listeners = [];
 let available = false;
@@ -15,12 +9,13 @@ function notify() {
   listeners.forEach(listener => listener());
 }
 
-keycloak.onAuthLogout = notify;
-keycloak.onTokenExpired = () => keycloak.updateToken(30).catch(() => keycloak.clearToken());
-
 /** Checks for an existing Keycloak session without redirecting. Resolves to false if Keycloak is down. */
 export async function initAuth() {
   try {
+    const { default: Keycloak } = await import('./vendor/keycloak.js');
+    keycloak = new Keycloak({ url: `${location.origin}/auth`, realm: 'framingham', clientId: 'framingham-frontend' });
+    keycloak.onAuthLogout = notify;
+    keycloak.onTokenExpired = () => keycloak.updateToken(30).catch(() => keycloak.clearToken());
     await keycloak.init({
       onLoad: 'check-sso',
       pkceMethod: 'S256',
