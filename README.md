@@ -3,7 +3,7 @@
 Statikus, magyar nyelvű oldal, amit Nginx szolgál ki. Az Nginx az `/api/` hívásokat a
 backendnek, az `/auth/` hívásokat a Keycloaknak továbbítja, így a böngésző egyetlen címmel beszél.
 
-- index.html – oldalváz: Egyéni becslés, Modelleredmények, Naplóm
+- index.html – oldalváz: Egyéni becslés, Naplóm
 - styles.css – reszponzív sötét megjelenés
 - app.js – űrlap, nézetek, fejléc (belépés), becslés
 - auth.js – bejelentkezés Keycloakkal (keycloak-js, PKCE); ha a Keycloak nem érhető el, vendégként működik tovább

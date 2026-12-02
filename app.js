@@ -161,13 +161,6 @@ async function prefillFromJournal() {
     + 'Módosítsd, ami változott, és indíts új becslést.';
 }
 
-for (const name of ['Logisztikus regresszió', 'EBM', 'XGBoost', 'Random Forest']) {
-  const row = create('tr');
-  row.append(create('th', name), create('td', 'Tesztadatokra vár'), create('td', 'Tesztadatokra vár'));
-  row.firstChild.scope = 'row';
-  document.querySelector('#metrics').append(row);
-}
-
 function fillForm(values) {
   for (const [key] of fields) form.elements[key].value = values[key] ?? '';
   syncSmoking();
